@@ -1,0 +1,12 @@
+# conda-Umgebung für das Backend:
+#   conda env create -f environment.yml
+#   conda activate regeneffekt
+name: regeneffekt
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pandas>=2.2
+  - altair>=5.4
+  - fastapi>=0.115
+  - uvicorn>=0.30
