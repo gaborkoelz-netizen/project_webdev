@@ -114,7 +114,7 @@ def load_data(path: Path = DATA_PATH) -> pd.DataFrame:
     df["from_hb"] = df["rtl"].where(ltr_is_hb, df["ltr"])
 
     # Stunden mit 0 Passanten sind Messausfälle bzw. Zeiten vor der
-    # Inbetriebnahme (Lintheschergasse erst ab 13.03.2024). Sie werden
+    # Inbetriebnahme (Lintheschergasse erst ab 14.03.2024). Sie werden
     # entfernt, damit sie Durchschnitte und Anteile nicht verfälschen.
     df = df[df["total"] > 0].reset_index(drop=True)
 

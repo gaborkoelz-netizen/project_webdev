@@ -1,0 +1,16 @@
+{
+  // VSCode-Debugger für das FastAPI-Backend (vgl. Lektion 11).
+  // Start: Ausführen und Debuggen -> «FastAPI Backend» -> F5. Breakpoints in main.py setzen.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FastAPI Backend",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--reload", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend",
+      "jinja": true
+    }
+  ]
+}
