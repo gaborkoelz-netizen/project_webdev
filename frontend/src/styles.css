@@ -1,0 +1,94 @@
+body {
+  margin: 0;
+  background: #f4f6f8;
+}
+
+.header-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---------- Layout mit CSS Grid (vgl. WID 5) ---------- */
+
+/* Fokusfrage: Karte links, Balkendiagramm rechts, darunter zwei Spalten */
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+.focus-grid .span-12 { grid-column: span 12; }
+.focus-grid .span-7 { grid-column: span 7; }
+.focus-grid .span-5 { grid-column: span 5; }
+.focus-grid .span-6 { grid-column: span 6; }
+.focus-grid .span-3 { grid-column: span 3; }
+
+/* Exploration: Filterspalte + Inhalt */
+.explore-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.explore-grid .filter-panel {
+  position: sticky;
+  top: 88px;
+}
+
+/* Auf schmalen Bildschirmen alles untereinander */
+@media (max-width: 1100px) {
+  .focus-grid > * { grid-column: span 12 !important; }
+  .explore-grid { grid-template-columns: 1fr; }
+  .explore-grid .filter-panel { position: static; }
+}
+@media (min-width: 1101px) and (max-width: 1400px) {
+  .focus-grid .span-3 { grid-column: span 6; }
+}
+
+/* ---------- Diagramme ---------- */
+.vega-chart,
+.vega-chart .vega-embed {
+  width: 100%;
+}
+.vega-chart .vega-embed summary {
+  opacity: 0.4;
+}
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.6);
+  z-index: 1;
+}
+
+/* ---------- Karte ---------- */
+.map-wrapper .leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+}
+.map-label {
+  background: rgba(255, 255, 255, 0.92);
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+}
+.map-legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #555;
+  margin-top: 8px;
+}
+.map-legend .swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
