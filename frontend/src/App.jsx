@@ -1,20 +1,32 @@
+import { useState } from 'react'
+import { Container, CssBaseline } from '@mui/material'
+import Header from './components/Header.jsx'
+import AboutView from './components/AboutView.jsx'
+import LocationMap from './components/LocationMap.jsx'
 import { useApi } from './useApi'
 
 export default function App() {
-  const { data, loading, error } = useApi('locations')
+  const [tab, setTab] = useState(2)
+  const [selected, setSelected] = useState([])
+  const locations = useApi('locations')
+  const meta = useApi('meta')
 
-  if (loading) return <p>Lade Standorte …</p>
-  if (error) return <p>Fehler: {error}</p>
   return (
-    <div style={{ padding: 24 }}>
-      <h1>Regeneffekt an der Bahnhofstrasse</h1>
-      <ul>
-        {data.map((loc) => (
-          <li key={loc.id}>
-            {loc.name} (Daten ab {loc.start})
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <CssBaseline />
+      <Header tab={tab} onTabChange={setTab} />
+      <Container sx={{ py: 3 }}>
+        {locations.data && (
+          <LocationMap
+            locations={locations.data}
+            markers={{}}
+            selected={selected}
+            onSelect={(id) => setSelected([id])}
+          />
+        )}
+        <p>Ausgewählt: {selected.join(', ')}</p>
+        {meta.data && tab === 2 && <AboutView meta={meta.data} />}
+      </Container>
+    </>
   )
 }
