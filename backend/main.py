@@ -44,6 +44,8 @@ STATE: dict[str, pd.DataFrame] = {}
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Gesamtdatensatz einmal beim Start in den Arbeitsspeicher laden (keine Datenbank)
+    # CSV nur 1x beim Start laden, danach liegt alles im RAM.
+    # Sonst müsste bei jeder Anfrage die 25-MB-Datei neu gelesen werden -> mega langsam.
     df = load_data()
     STATE["df"] = df
     # Der Regenvergleich ist rechenintensiv und ändert sich nie -> einmal vorberechnen

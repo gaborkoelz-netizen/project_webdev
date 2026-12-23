@@ -21,6 +21,8 @@ export function useApi(path, params = {}, enabled = true) {
   useEffect(() => {
     if (!enabled) return
     // Kommt die Antwort einer alten Anfrage erst nach einer neueren an, ignorieren wir sie.
+    // Bsp.: 2x schnell den Filter gewechselt -> nur die letzte Antwort zählt.
+    // Sonst könnte die alte, langsamere Antwort die neue überschreiben.
     let ignore = false
     setLoading(true)
     setError(null)

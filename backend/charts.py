@@ -151,6 +151,8 @@ def rain_profile(df: pd.DataFrame, location_name: str) -> dict:
 
 
 def template_timeseries() -> dict:
+    # Diagramm ohne Daten, nur die "Hülle" (NamedData "table").
+    # Die Daten schickt das Frontend später rein, spart Neuladen bei jedem Filter.
     legend_sel = alt.selection_point(fields=["location"], bind="legend")
     zoom = alt.selection_interval(bind="scales", encodings=["x"])
     chart = (

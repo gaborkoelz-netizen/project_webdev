@@ -95,6 +95,8 @@ def load_data(path: Path = DATA_PATH) -> pd.DataFrame:
 
     # Zeitstempel sind in UTC -> in Lokalzeit umrechnen und Zeitzone entfernen,
     # damit Stunden und Wochentage der Zürcher Ortszeit entsprechen.
+    # Daten sind in UTC, CH ist aber 1h (Winter) bzw. 2h (Sommer) voraus.
+    # Ohne das wäre z.B. der Feierabend-Peak zur falschen Zeit im Diagramm.
     local = raw["timestamp"].dt.tz_convert(TIMEZONE).dt.tz_localize(None)
     df["time"] = local
     df["date"] = local.dt.normalize()
@@ -185,6 +187,8 @@ def match_rain_hours(df: pd.DataFrame) -> pd.DataFrame:
     15 Uhr im Mai 2024 – und nicht mit einem Sommerabend. Regenstunden ohne passende
     trockene Vergleichsstunden werden weggelassen.
     """
+    # Kern der Fokusfrage: nur Gleiches mit Gleichem vergleichen.
+    # Also z.B. Regen-Sa 15 Uhr im Mai vs. trockene Sa 15 Uhr im selben Mai.
     keys = ["location_id", "month", "daytype", "hour"]
     dry = df[df["weather"].isin(DRY_WEATHER)]
     rain = df[df["weather"] == RAIN_WEATHER]
@@ -195,6 +199,8 @@ def match_rain_hours(df: pd.DataFrame) -> pd.DataFrame:
 
 def rain_effect(matched: pd.DataFrame, by: list[str]) -> pd.DataFrame:
     """Regeneffekt in % = (Passanten bei Regen / erwartete Passanten bei Trockenheit) - 1."""
+    # Effekt in %: -20 heisst 20% weniger Leute als bei trockenem Wetter.
+    # Achtung: bei wenig Regenstunden unsicher, siehe Lintheschergasse am So (+40%).
     g = matched.groupby(by, observed=True)
     out = g[["total", "expected"]].sum()
     out["rain_hours"] = g.size()

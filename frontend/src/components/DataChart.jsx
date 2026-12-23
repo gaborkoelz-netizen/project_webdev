@@ -16,6 +16,8 @@ export default function DataChart({ template, data, yTitle, loading, error, minH
 
   useEffect(() => {
     if (view && data) {
+      // Nur die Daten im bestehenden Diagramm austauschen, nicht alles neu zeichnen.
+      // "table" muss gleich heissen wie in charts.py, sonst bleibt das Diagramm leer.
       view.data('table', data).runAsync()
     }
   }, [view, data])
